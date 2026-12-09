@@ -33,7 +33,11 @@ class ConfigBuilderWrapper {
 
     public function __invoke(RectorConfig $rectorConfig): void
     {
-        $magentoRector = require 'vendor/magento/magento-coding-standard/rector.php';
+        if (file_exists('vendor/mage-os/magento-coding-standard/rector.php')) {
+            $magentoRector = require 'vendor/mage-os/magento-coding-standard/rector.php';
+        } else {
+            $magentoRector = require 'vendor/magento/magento-coding-standard/rector.php';
+        }
         $magentoRector($rectorConfig);
 
         // Remove duplicate rules
