@@ -3,12 +3,10 @@
 declare(strict_types=1);
 
 use Magento2\Rector\Src\ReplaceNewDateTimeNull;
-use Rector\CodeQuality\Rector\Class_\CompleteDynamicPropertiesRector;
 use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\CodingStyle\Rector\ClassConst\RemoveFinalFromConstRector;
 use Rector\Config\RectorConfig;
 use Rector\Configuration\RectorConfigBuilder;
-use Rector\DeadCode\Rector\ClassMethod\RemoveDuplicatedReturnSelfDocblockRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
@@ -20,7 +18,6 @@ use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Php84\Rector\Param\ExplicitNullableParamTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamArrayDocblockBasedOnCallableNativeFuncCallRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\AddReturnArrayDocblockBasedOnArrayMapRector;
 use Rector\TypeDeclaration\Rector\FunctionLike\AddParamTypeSplFixedArrayRector;
 
 // Work around RectorConfigBuilder being private
@@ -77,12 +74,10 @@ $rectorConfigUniq
         InlineConstructorDefaultToPropertyRector::class,
         RemoveFinalFromConstRector::class,
         RemoveEmptyClassMethodRector::class,
-        CompleteDynamicPropertiesRector::class,
         RemoveNonExistingVarAnnotationRector::class,
         RemoveUselessReadOnlyTagRector::class,
         ClassPropertyAssignToConstructorPromotionRector::class,
         AddParamArrayDocblockBasedOnCallableNativeFuncCallRector::class,
-        AddReturnArrayDocblockBasedOnArrayMapRector::class,
         AddParamTypeSplFixedArrayRector::class,
         ExplicitNullableParamTypeRector::class,
     ])
@@ -92,7 +87,6 @@ $rectorConfigUniq
         // Mostly aimed at preventing issues for API interfaces
         RemoveUselessReturnTagRector::class, // Prevent removing @return docblocks, even if its the same type
         RemoveUselessUnionReturnDocblockRector::class, // Prevent removing @return docblocks, even if its the same type
-        RemoveDuplicatedReturnSelfDocblockRector::class, // Prevent removing @return docblocks, even if its the same type
         RemoveUselessParamTagRector::class, // Prevent removing @param docblocks, even if its the same type
         RemoveNullTagValueNodeRector::class, // Prevent removing @param docblocks, even if its the same type
     ]);
